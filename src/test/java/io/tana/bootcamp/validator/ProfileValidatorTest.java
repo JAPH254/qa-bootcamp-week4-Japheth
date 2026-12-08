@@ -1,5 +1,7 @@
+
 package io.tana.bootcamp.validator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -7,10 +9,17 @@ import org.junit.jupiter.api.Test;
 
 class ProfileValidatorTest {
 
-    private final User withNotifications = new User("Amina", new Settings(true));
-    private final User withoutSettings = new User("Brian", null);
-    private final User withoutNotifications = new User("Chebet", new Settings(null));
-    private final User notificationsOff = new User("Dennis", new Settings(false));
+    private final User withNotifications =
+            new User("Amina", new Settings(true));
+
+    private final User withoutSettings =
+            new User("Brian", null);
+
+    private final User withoutNotifications =
+            new User("Chebet", new Settings(null));
+
+    private final User notificationsOff =
+            new User("Dennis", new Settings(false));
 
     @Test
     void returnsTrueWhenNotificationsIsOn() {
@@ -30,5 +39,47 @@ class ProfileValidatorTest {
     @Test
     void returnsFalseWhenNotificationsIsOff() {
         assertFalse(ProfileValidator.isNotified(notificationsOff));
+    }
+
+    // notificationLabel tests
+
+    @Test
+    void notificationLabelReturnsOn() {
+        assertEquals(
+                "on",
+                ProfileValidator.notificationLabel(withNotifications)
+        );
+    }
+
+    @Test
+    void notificationLabelReturnsOff() {
+        assertEquals(
+                "off",
+                ProfileValidator.notificationLabel(notificationsOff)
+        );
+    }
+
+    @Test
+    void notificationLabelReturnsNotSetWhenSettingsAreMissing() {
+        assertEquals(
+                "not set",
+                ProfileValidator.notificationLabel(withoutSettings)
+        );
+    }
+
+    @Test
+    void notificationLabelReturnsNotSetWhenNotificationsAreMissing() {
+        assertEquals(
+                "not set",
+                ProfileValidator.notificationLabel(withoutNotifications)
+        );
+    }
+
+    @Test
+    void notificationLabelReturnsNotSetWhenUserIsNull() {
+        assertEquals(
+                "not set",
+                ProfileValidator.notificationLabel(null)
+        );
     }
 }
